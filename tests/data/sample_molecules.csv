@@ -1,0 +1,6 @@
+molecule_id,SMILES,campaign
+ibuprofen,CC(C)Cc1ccc(cc1)[C@@H](C)C(=O)O,validation
+naproxen,COc1ccc2cc(ccc2c1)[C@@H](C)C(=O)O,validation
+lidocaine,CCN(CC)C(=O)c1c(NC(C)C)cccc1,validation
+warfarin,CC(=O)CC(c1ccccc1)c2c(O)oc3ccccc3c2=O,validation
+invalid,not-a-smiles,validation

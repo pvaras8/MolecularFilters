@@ -1,0 +1,52 @@
+# Defaults reproduce the original notebook's enabled filters and thresholds.
+device: auto  # auto, cpu, or gpu
+
+filters:
+  validation: true
+  duplicates: true
+  docking: true
+  logp: true
+  qed: true
+  sas: true
+  mw: true
+  hbd: true
+  hba: true
+  rotatable_bonds: true
+  tpsa: true
+  toxicity: true
+  chemist: true
+
+thresholds:
+  docking:
+    maximum: -6.0
+    bad_value: -6.0
+  logp:
+    minimum: 1.5
+    maximum: 4.0
+  qed:
+    minimum: 0.50
+  sas:
+    maximum: 4.0
+  mw:
+    maximum: 500
+  hbd:
+    maximum: 5
+  hba:
+    maximum: 10
+  rotatable_bonds:
+    maximum: 10
+  tpsa:
+    maximum: 140
+  toxicity:
+    maximum: 0.50  # strict: every probability must be below this value
+  chemist:
+    minimum: 0.50
+
+models:
+  toxicity: models/epoch=19-step=1960-2.ckpt
+  chemist: models/chemist_filter_v2.joblib
+
+inference:
+  batch_size: 256
+  num_workers: 0
+  chunk_size: 50000

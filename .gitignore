@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.DS_Store
+.venv/
+env/
+outputs/
+*_rejected.csv
+*_summary.csv
