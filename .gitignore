@@ -8,3 +8,9 @@ env/
 outputs/
 *_rejected.csv
 *_summary.csv
+
+# Keep the CSV exchange directories, but never publish their contents.
+input_csvs/**
+!input_csvs/.gitkeep
+output_csvs/**
+!output_csvs/.gitkeep

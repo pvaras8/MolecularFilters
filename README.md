@@ -19,11 +19,16 @@ The checkpoint records Lightning 2.6.5 and the joblib scaler records scikit-lear
 ## Run
 
 ```bash
-python run_filters.py --input-csv molecules.csv --output-csv filtered_molecules.csv
-python run_filters.py --input-csv molecules.csv --output-csv filtered_molecules.csv --config my_config.yaml
+conda activate molecular_filters
+
+python run_filters.py \
+  --input-csv input_csvs/molecules.csv \
+  --output-csv output_csvs/filtered_molecules.csv
 ```
 
 Paths in the bundled configuration resolve from the repository, independent of the current working directory. Relative model paths in a custom configuration first resolve beside that configuration. `device` accepts `auto`, `cpu`, or `gpu`; GPU mode requires a CUDA-capable PyTorch installation.
+
+Input and output paths are not restricted to these convenience directories. Both options accept relative or absolute paths, including files and output directories outside this repository. A custom configuration remains available through `--config my_config.yaml`. The output directory is created automatically when it does not exist.
 
 The command never overwrites its input and returns a non-zero status on errors. If an enabled model or dependency is unavailable, execution fails explicitly.
 
@@ -68,8 +73,10 @@ run_filters.py                  CLI and file writing
 config.yaml                    notebook-equivalent defaults
 environment.yml               pinned Conda environment
 filters/                       properties, Chemprop, chemist, and workflow modules
+input_csvs/                    local input CSVs (contents ignored by Git)
 models/                        supplied trained artifacts (not retrained)
 notebooks/                     original notebook, unchanged
+output_csvs/                   local filtering results (contents ignored by Git)
 tests/                         unit, model-load, threshold, and CSV workflow tests
 ```
 
